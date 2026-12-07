@@ -33,7 +33,30 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .create()
         .serve(TcpListener::bind("0.0.0.0:8081").await.unwrap());
 
-    tokio::try_join!(app.handle_requests(), tlsapp);
+    let h2c = Application::configure("")
+        .with_routing(|router| {
+            router.web(|route| {
+                route.get("baseline2", |req| async move {
+                    HttpArenaController.baseline(req).await
+                });
+            });
+        })
+        .create()
+        .serve(TcpListener::bind("0.0.0.0:8082").await.unwrap());
+
+    let https_app = Application::configure("")
+        .with_routing(|router| {
+            router.web(|route| {
+                route.get("baseline2", |req| async move {
+                    HttpArenaController.baseline(req).await
+                });
+            });
+        })
+        .with_tls("/certs/server.crt", "/certs/server.key")?
+        .create()
+        .serve(TcpListener::bind("0.0.0.0:8443").await.unwrap());
+
+    tokio::try_join!(app.handle_requests(), tlsapp, h2c, https_app)?;
 
     Ok(())
 }
