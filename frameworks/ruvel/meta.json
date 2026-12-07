@@ -17,6 +17,7 @@
     "latency-1m",
     "latency-10k",
     "connections-1m",
+    "connections-1m-tls",
     "connections-5m"
   ],
   "completeness": {

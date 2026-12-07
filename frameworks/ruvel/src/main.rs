@@ -1,5 +1,12 @@
-use ruvel::foundation::Application;
+use std::ops::Add;
+
+use ruvel::{
+    foundation::Application,
+    http::{Response, Status},
+};
 use tokio::net::TcpListener;
+
+use crate::app::http::controllers::HttpArenaController;
 
 mod app;
 mod bootstrap;
@@ -14,6 +21,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .with_routing(|router| {
             router.web(|route| {
                 route.post("/echo", async move |_req| _req.body);
+                route.post("baseline11", |req| async move {
+                    HttpArenaController.baseline_post(req).await
+                });
+                route.get("baseline11", |req| async move {
+                    HttpArenaController.baseline(req).await
+                });
             });
         })
         .with_tls("/certs/server.crt", "/certs/server.key")?
