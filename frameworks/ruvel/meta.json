@@ -9,6 +9,7 @@
   "enabled": true,
   "spec": ["h1"],
   "tls_check": true,
+  "resilience": true,
   "tests": [
     "baseline",
     "pipelined",
