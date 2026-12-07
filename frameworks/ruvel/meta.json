@@ -8,6 +8,7 @@
   "engine": "ruvel",
   "enabled": true,
   "spec": ["h1"],
+  "tls_check": true,
   "tests": [
     "baseline",
     "pipelined",
