@@ -39,13 +39,17 @@ pub fn routes(router: &mut Router) {
     });
 
     router.get("spec", async |_req| {
+        println!("GET specing");
         Response::new(Status::Ok)
             .text("5 bytes")
             .header("Content-Type", "text/plain")
     });
-    router.head("spec", async |_req| {});
+    router.head("spec", async |_req| {
+        println!("HEAD specing");
+    });
 
     router.options("spec", async |_req| {
+        println!("OPTIONS specing");
         Response::ok().header("Allow", "GET, HEAD, POST, OPTIONS")
     });
 
